@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The old year's last night</title>
+<meta name="claude:search" content="A click-through animated New Year 2027 story in three acts, staged in a realistic 3D miniature theatre with velvet curtains, candlelight and carved, gilded puppets. Midnight is stolen and Odile the shoemaker walks, sails and climbs to find it. Each click opens the red curtains on the next scene; the viewer steers a lantern, makes a choice, rings the midnight bell and sets off fireworks. In the style of an illuminated manuscript, with lute music. Built with three.js. Also an interactive greeting card or HTML animation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap">
+<style>
+:root{--ink:#20121a;--parch:#ecd9ae;--lapis:#23478a;--night:#142552;--verm:#c8321f;--ox:#5c101b;--gold:#d9a32b;--leaf:#f3cf66;--stone:#b9a98c;--rose:#dd9a83;--skin:#f1cfab}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--ox);color:var(--ink);font:20px/1.4 "IM Fell English",Georgia,serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#house{flex:1;min-height:0;padding:14px 14px 0;background:var(--ox) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23d9a32b' stroke-opacity='.55' stroke-width='2'%3E%3Cpath d='M0 30Q15 10 30 30T60 30M30 30q-2-14 8-18M0 30q2 14 -8 18M60 30q-2 14-12 16'/%3E%3C/g%3E%3Cg fill='%23c8321f'%3E%3Ccircle cx='39' cy='11' r='4'/%3E%3Ccircle cx='47' cy='47' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+#stage{position:relative;height:100%;overflow:hidden;border:6px solid var(--gold);outline:3px solid var(--ink);box-shadow:inset 0 0 0 3px var(--ink);background:var(--night);cursor:pointer;isolation:isolate}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.drape{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#7d1420 0,#c8321f 22px,#d84a30 30px,#a3231c 46px,#5c101b 62px,#7d1420 70px);transition:transform .8s cubic-bezier(.6,0,.3,1);border-bottom:22px solid var(--gold)}
+.drape::after{content:"";position:absolute;inset:auto 0 -22px;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 9px)}
+#L{left:0;border-right:4px solid var(--ink)}#R{right:0;border-left:4px solid var(--ink)}
+.open #L{transform:translateX(-91%)}.open #R{transform:translateX(91%)}
+#val{position:absolute;top:0;left:0;right:0;height:clamp(38px,7vh,64px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 64'%3E%3Cpath d='M-2-3H102V22Q75 70 50 50Q25 70-2 22Z' fill='%23a3231c' stroke='%2320121a' stroke-width='3'/%3E%3Cpath d='M-2 14Q25 58 50 40Q75 58 102 14' fill='none' stroke='%23f3cf66' stroke-width='5'/%3E%3Ccircle cx='50' cy='51' r='7' fill='%23d9a32b' stroke='%2320121a' stroke-width='3'/%3E%3C/svg%3E") repeat-x center top/auto 100%}
+#cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:56px 16px 24px;color:var(--leaf);transition:opacity .3s;gap:clamp(8px,2vh,20px)}
+#cover svg{height:min(28vh,270px,34vw);max-width:80vw;overflow:visible}
+#cover h1{margin:0;font:700 clamp(42px,8vw,92px)/1 UnifrakturCook,"Old English Text MT",serif;max-width:10em;text-wrap:balance;text-shadow:0 4px 0 var(--ink),0 0 24px var(--ox)}
+#cover p{margin:0;max-width:24em;text-wrap:balance;font-size:clamp(19px,2.4vw,26px);color:#fff1cf;text-shadow:0 2px 0 var(--ink)}
+.go{background:var(--leaf);border:3px solid var(--ink);padding:10px 26px;color:var(--ink);box-shadow:0 4px 0 var(--ink);min-height:48px}
+.go:hover{background:#fff1cf}
+#act{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:60px 20px 30px;color:var(--leaf);transition:opacity .35s;text-shadow:0 3px 0 var(--ink)}
+#act p{margin:0;font-size:clamp(20px,2.6vw,30px);color:#fff1cf}#act h2{margin:6px 0 0;max-width:9em;text-wrap:balance;font:700 clamp(38px,7vw,82px)/1.05 UnifrakturCook,"Old English Text MT",serif}
+#dark{position:absolute;inset:0;pointer-events:none;opacity:0;--x:46%;--y:66%;background:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent 15vmin,rgba(12,10,28,.36) 28vmin,rgba(12,10,28,.74) 48vmin)}
+.lamp #dark{opacity:1}.lamp #stage{touch-action:none}
+.away{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s!important}
+body.real{background:#0a0506}.real #house{padding:0;background:#0a0506}.real #stage{border:0;outline:0;box-shadow:none;background:#0a0506}
+.real #scene,.real #grain,.real .drape,.real #val,.real #dark{display:none}#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.real #cover svg{visibility:hidden}.real #cover h1,.real #act h2{color:#ffdf93;text-shadow:0 1px 0 #7a4a10,0 2px 0 #5a340a,0 6px 18px #000}.real #cover p,.real #act p{text-shadow:0 2px 10px #000}
+.real .go{background:linear-gradient(#ffe6a8,#c98f36 55%,#a86f22);border:1px solid #3b1f08;border-radius:3px;box-shadow:inset 0 1px 0 #fff3cf,0 6px 16px #000a}
+.real #bar{margin:0;border:0;border-top:3px solid #a9772c;background:radial-gradient(ellipse at 50% 0,#f4e4bd,#dcc08a 75%,#b89258);box-shadow:inset 0 2px 0 #ffe9b0,0 -8px 24px #000c}
+.real #bar #next,.real #bar #alt{border:1px solid #2a0c08;border-radius:3px;box-shadow:inset 0 1px 0 #ffffff55,0 2px 5px #0006}
+#wait{position:absolute;inset:auto 0 18px;text-align:center;color:#ffe9bd;font-size:18px;text-shadow:0 2px 8px #000}
+</style>
+<div id="house"><main id="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label=""></svg>
+<canvas id="grain" aria-hidden="true"></canvas>
+<div id="dark"></div><div id="wait" role="status" hidden></div>
+<div class="drape" id="L"></div><div class="drape" id="R"></div>
+<div id="val"></div>
+<div id="act" class="away" aria-live="polite"><p></p><h2></h2></div>
+<div id="cover">
+<svg id="sun" viewBox="-170 -170 340 340" aria-hidden="true"></svg>
+<h1>The Old Year’s Last Night</h1>
+<p>A New Year’s play in three acts</p>
+<button class="go" id="go">Raise the curtain</button>
+</div>
+</main></div>
+<style>
+#bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 20px;margin:14px 14px 14px;padding:10px 16px;background:var(--parch);border:3px solid var(--ink);box-shadow:inset 0 0 0 4px var(--parch),inset 0 0 0 6px var(--verm)}
+#cap{margin:0;font-size:clamp(18px,1.75vw,25px);line-height:1.25;min-height:3.75em;display:flex;align-items:center;gap:14px;text-wrap:balance}
+#cap b{flex:none;font:700 38px/54px UnifrakturCook,serif;width:54px;height:54px;text-align:center;background:var(--lapis);color:var(--leaf);border:3px solid var(--ink);box-shadow:inset 0 0 0 3px var(--gold)}
+#bar button{background:none;border:0;min-width:44px;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#bar button:focus-visible{outline-color:var(--lapis)}
+#acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#bar #alt{background:var(--lapis);color:#fff6df;border:3px solid var(--ink);padding:6px 16px;text-decoration:none}[hidden]{display:none!important}#num{padding:0 8px;white-space:nowrap}
+#bar #next{background:var(--verm);color:#fff6df;border:3px solid var(--ink);padding:6px 20px;text-decoration:none;white-space:nowrap}
+#bar #next:hover{background:#a3231c}
+#bar button:disabled{opacity:.35;cursor:default}
+#side{display:flex;align-items:center}
+@media(max-aspect-ratio:4/5){#house{flex:none}#stage{height:auto;aspect-ratio:.86}.open #L{transform:translateX(-95%)}.open #R{transform:translateX(95%)}#bar{flex:1;align-content:space-evenly;margin-top:16px}#cap{font-size:clamp(19px,5.4vw,38px)!important}}
+@media(max-width:760px){#bar{grid-template-columns:1fr auto}#num{display:none}#snd{white-space:nowrap}#cap{grid-column:1/-1;grid-row:1;min-height:5em}}
+@media(max-height:520px){#bar{margin:8px 14px;padding:4px 12px}#cap{min-height:0}#cover svg{display:none}}
+</style>
+<nav id="bar" aria-label="Play controls">
+<div id="side"><button id="back" disabled>Back</button><button id="snd" aria-pressed="true">Sound on</button><span id="num"></span></div>
+<p id="cap" aria-live="polite">Click the stage, or use the arrow keys, to move from scene to scene.</p>
+<div id="acts"><button id="alt" hidden></button><button id="next">Begin</button></div>
+</nav>
+<style>
+#scene text{font-family:UnifrakturCook,"Old English Text MT",serif;font-weight:700}
+#scene g{transform-origin:0 0}
+.rock{animation:rock 1.6s steps(5) infinite alternate}
+.rock2{animation:rock 1.1s steps(4) infinite alternate-reverse}
+.bob{animation:bob .8s steps(4) infinite alternate}
+.legA{animation:leg .5s steps(4) infinite alternate}
+.legB{animation:leg .5s steps(4) infinite alternate-reverse}
+.spin{animation:spin 40s steps(160) infinite linear}
+.flick{animation:flick 1.7s steps(3) infinite alternate}
+.snow{animation:snow linear infinite}
+@keyframes rock{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes bob{to{transform:translateY(-12px)}}
+@keyframes leg{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{to{opacity:.45}}
+@keyframes snow{from{transform:translate(0,-60px)}to{transform:translate(-70px,960px)}}
+@keyframes rise{from{transform:translateY(500px)}}
+@keyframes walk{from{transform:translateX(-700px)}to{transform:translateX(900px)}}
+@keyframes joust{0%,100%{transform:translateX(0)}50%{transform:translateX(46px)}}
+@keyframes flinch{0%,100%{transform:translateX(0)}50%{transform:translateX(-40px)}}
+@keyframes crawl{from{transform:translateX(-520px)}to{transform:translateX(520px)}}
+@keyframes twirl{0%,40%{transform:scaleX(1)}50%,90%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@keyframes hour{from{transform:rotate(-30deg)}}
+@keyframes minute{from{transform:rotate(-360deg)}}
+@keyframes toll{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@keyframes show{from{opacity:0;transform:scale(.3)}}
+@keyframes drop{0%{transform:translateY(-560px)}70%{transform:translateY(16px)}85%{transform:translateY(-8px)}}
+@keyframes stuck{0%{transform:rotate(-60deg)}80%,100%{transform:rotate(-6deg)}}
+@keyframes tremble{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-160px)}}
+@keyframes past{from{transform:translateX(1100px)}to{transform:translateX(-1500px)}}
+@keyframes sail{from{transform:rotate(-3deg) translateY(8px)}to{transform:rotate(3deg) translateY(-10px)}}
+@keyframes fall{0%,30%{transform:translateY(0);opacity:1}90%{transform:translateY(120px);opacity:1}100%{transform:translateY(130px);opacity:0}}
+@keyframes heart{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-190px) scale(1.2);opacity:0}}
+@keyframes boom{0%{transform:scale(0);opacity:1}45%{transform:scale(1);opacity:1}75%{opacity:1}100%{transform:scale(1.1);opacity:0}}
+@keyframes fire{from{transform:scale(.72)}to{transform:scale(1.08)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<script>
+{
+const $=i=>document.getElementById(i),INK='#20121a',C={parch:'#ecd9ae',lapis:'#23478a',night:'#142552',verm:'#c8321f',ox:'#5c101b',gold:'#d9a32b',leaf:'#f3cf66',stone:'#b9a98c',rose:'#dd9a83',skin:'#f1cfab',snow:'#f4ead2',steel:'#8fa0b5'};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+// repeatable "random" so the drawing is the same each time
+const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5;return x-Math.floor(x)};
+
+/* ---------- drawing kit: ink outline comes from the root group ---------- */
+const P=(d,f='none',x='')=>`<path d="${d}" fill="${f}" ${x}/>`;
+const O=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const E=(x,y,a,b,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const B=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const G=(x,y,s,c,a='')=>`<g transform="translate(${x} ${y})${a?' '+a:''}${s!==1?` scale(${s})`:''}">${c}</g>`;
+const A=(cls,c,st='')=>`<g class="${cls}" style="${st}">${c}</g>`;
+const T=(d,w,f)=>`<path d="${d}" fill="none" stroke-linecap="round" stroke-width="${w+8}"/><path d="${d}" fill="none" stroke="${f}" stroke-linecap="round" stroke-width="${w}"/>`;
+const star=(r,n=8,k=.45)=>'M'+Array.from({length:n*2},(_,i)=>{const q=i%2?r*k:r,t=i*Math.PI/n-Math.PI/2;return (q*Math.cos(t)).toFixed(1)+','+(q*Math.sin(t)).toFixed(1)}).join('L')+'Z';
+const diaper=(id,a,b,l,dot)=>`<pattern id="${id}" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="${a}"/><path d="M40 0L80 40L40 80L0 40Z" fill="${b}"/><path d="M40 0L80 40L40 80L0 40Z" fill="none" stroke="${l}" stroke-width="3"/><path d="M40 28L52 40L40 52L28 40Z" fill="${dot}"/><g fill="${dot}"><circle r="6"/><circle cx="80" r="6"/><circle cy="80" r="6"/><circle cx="80" cy="80" r="6"/></g></pattern>`;
+$('defs').innerHTML=diaper('dRed','#a3231c','#b92b1d',C.gold,C.leaf)+diaper('dGold','#d9a32b','#e9bb48','#a86f14','#fbe59b')+diaper('dBlue','#1c3a76','#23478a','#5c7fbe',C.leaf)+diaper('dNight','#101e45','#142552','#2a4384','#8ea6d8')
++`<pattern id="hat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V9" stroke="${INK}" stroke-width="3"/></pattern>
+<pattern id="tile" width="120" height="60" patternUnits="userSpaceOnUse"><rect width="120" height="60" fill="${C.parch}"/><path d="M60 0L120 30L60 60L0 30Z" fill="${C.lapis}"/></pattern>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0f1c42"/><stop offset="1" stop-color="#3a5fa8"/></linearGradient>`;
+const face=(s=1)=>`<g transform="scale(${s})" fill="none" stroke-width="4.5" stroke-linecap="round">${P('M-44-22Q-28-38-10-24L-8 14Q0 24 10 14M10-24Q28-38 44-22')}${P('M-40-8Q-27-20-14-8Q-27 0-40-8ZM14-8Q27-20 40-8Q27 0 14-8Z','#fff6df','stroke-width="3.5"')}${O(-26,-9,4.5,INK)}${O(28,-9,4.5,INK)}${P('M-20 36Q0 48 20 36M-12 46Q0 54 12 46')}${O(-42,20,10,C.rose,'stroke="none" opacity=".8"')}${O(42,20,10,C.rose,'stroke="none" opacity=".8"')}</g>`;
+const sun=()=>A('spin',N(16,i=>`<g transform="rotate(${i*22.5})">${i%2?P('M-13-88Q-22-112-4-124T0-160Q14-136 8-118T13-88Z',C.verm):P('M-18-86L0-164L18-86Z',C.gold)}</g>`))+O(0,0,96,C.leaf)+O(0,0,84,'none','stroke-width="2"')+face(1.25);
+const moon=()=>O(0,0,92,C.parch)+P('M20-90A92 92 0 1 1 20 90A118 118 0 0 0 20-90Z',C.leaf)+face(1);
+const stars=(n,h=560)=>N(n,i=>G(40+rnd(i)*1520,40+rnd(i+90)*h,1,A(i%3?'':'flick',P(star(7+rnd(i+40)*11,i%2?4:8),C.leaf,'stroke-width="2"'),`animation-delay:-${i%7*.4}s`)));
+const flakes=n=>N(n,i=>`<circle class="snow" cx="${rnd(i+5)*1680}" cy="0" r="${4+rnd(i)*6}" fill="#fffaf0" stroke="none" style="animation-duration:${7+rnd(i+3)*8}s;animation-delay:-${rnd(i+7)*15}s"/>`);
+
+const win=(x,y,w=22,h=40,i=0)=>P(`M${x-w/2} ${y}V${y-h*.6}Q${x-w/2} ${y-h} ${x} ${y-h*1.15}Q${x+w/2} ${y-h} ${x+w/2} ${y-h*.6}V${y}Z`,C.leaf,`class="${i%3?'':'flick'}"`)+P(`M${x} ${y}V${y-h}`,'none','stroke-width="3"');
+const tower=(x,y,w,h,f,roof,i=0)=>B(x-w/2,y-h,w,h,f)+B(x+w/2-w*.28,y-h,w*.28,h,'url(#hat)','opacity=".35" stroke="none"')+P(`M${x-w/2-12} ${y-h}L${x} ${y-h-w*1.5}L${x+w/2+12} ${y-h}Z`,roof)+P(`M${x-w/2-2} ${y-h-20}L${x} ${y-h-w*1.5}L${x+4} ${y-h-w*.9}Z`,C.snow,'stroke-width="3"')+win(x,y-h+70,w*.28,48,i)+(h>200?win(x-w*.2,y-h+150,w*.2,36,i+1)+win(x+w*.2,y-h+150,w*.2,36,i+2):'')+P(`M${x} ${y-h-w*1.5}v-34l30 10l-30 10`,C.verm,'stroke-width="3"');
+const house=(x,y,w,h,f,roof,i=0)=>B(x,y-h,w,h,f)+P(`M${x} ${y-h}L${x+w} ${y}M${x+w} ${y-h}L${x} ${y}M${x} ${y-h/2}H${x+w}`,'none','stroke-width="5" stroke="#5a3524"')+P(`M${x-14} ${y-h}L${x+w/2} ${y-h-w*.75}L${x+w+14} ${y-h}Z`,roof)+P(`M${x-14} ${y-h}L${x+w/2} ${y-h-w*.75}L${x+w/2+8} ${y-h-w*.45}Q${x+w*.2} ${y-h-w*.2} ${x+w*.12} ${y-h}Z`,C.snow,'stroke-width="3"')+win(x+w*.3,y-h*.35,24,40,i)+win(x+w*.7,y-h*.35,24,40,i+1);
+const town=()=>tower(330,760,90,300,C.stone,C.lapis,0)+tower(1290,760,100,330,C.stone,C.lapis,1)+house(400,770,130,120,C.parch,C.verm,1)+house(1090,770,140,130,C.parch,C.verm,2)
++tower(620,760,86,330,'#cdb98f',C.lapis,2)+tower(980,760,86,330,'#cdb98f',C.lapis,0)
++B(655,470,290,300,'#d8c69c')+P('M640 470L800 330L960 470Z',C.lapis)+P('M650 462L800 330L812 368Q730 400 690 470Z',C.snow,'stroke-width="3"')
++O(800,545,54,C.leaf)+N(8,i=>`<g transform="translate(800 545) rotate(${i*45})">${P('M0-8Q-22-32 0-52Q22-32 0-8Z',i%2?C.verm:C.lapis,'stroke-width="3"')}</g>`)+O(800,545,11,C.leaf)
++P('M752 770V690Q752 640 800 618Q848 640 848 690V770Z',C.ox)+P('M800 620V770')+win(700,730,30,70,1)+win(900,730,30,70,3)
++house(500,785,124,100,C.rose,C.ox,3)+house(980,785,124,100,C.rose,C.ox,4)+house(170,785,140,110,C.parch,C.ox,2)+house(1360,785,140,110,C.parch,C.ox,3);
+const tree=(x,y,s,f='#3f6b52')=>G(x,y,s,T('M0 0V-90',16,'#6b4028')+N(3,i=>E(0,-90-i*46,70-i*18,34,f)+P(`M${-54+i*14} ${-104-i*46}Q0 ${-140-i*46} ${54-i*14} ${-104-i*46}Q0 ${-116-i*46} ${-54+i*14} ${-104-i*46}Z`,C.snow,'stroke-width="3"')));
+
+const shoe=(f=C.verm)=>P('M-20-14Q-25 8-17 22L-14 45H-5L4 23Q20 26 32 37Q42 45 54 45H92Q108 40 116 22Q98 34 74 28Q50 22 38 5Q20 24 4 10Q-8 0-20-14Z',f)+P('M4 23Q20 26 32 37Q42 45 54 45H92Q104 42 110 33Q82 43 60 38Q46 35 36 26Q20 15 4 23Z',C.ox,'stroke-width="2"')+P('M-19-11Q12-18 40 8','none','stroke-width="8"')+P('M-19-11Q12-18 40 8','none',`stroke-width="4" stroke="${C.gold}"`)+O(12,-11,5,C.leaf,'stroke-width="2"');
+const leg=()=>T('M0-190V-52',20,C.parch)+`<path d="M0-190V-52" stroke="${C.lapis}" stroke-width="20" stroke-dasharray="11 11" fill="none"/>`+G(0,-44,1,shoe());
+// lady: feet at 0,0, facing right
+const lady=(walk=1)=>
+ G(-14,0,1,`<g transform="translate(0 -170)">${A(walk?'legA':'',G(0,170,1,leg()))}</g>`)+G(18,0,1,`<g transform="translate(0 -170)">${A(walk?'legB':'',G(0,170,1,leg()))}</g>`)
+ +P('M-126-584Q-190-470-168-300Q-150-340-128-300Q-120-430-60-440Z','#fff3d6','opacity=".92"')
+ +T('M-26-330Q-66-290-58-236',26,C.lapis)
+ +P('M-30-262C-60-180-120-90-176-44Q-120-54-96-66Q-60-48-30-68Q0-52 28-74Q56-62 84-88C62-150 40-200 30-262Z',C.lapis)
+ +P('M-10-258Q-40-150-96-66M6-258Q4-150-30-70M18-258Q40-160 28-76','none','stroke-width="3"')
+ +N(9,i=>P(star(9,4),C.leaf,`stroke-width="1.5" transform="translate(${[-20,-60,-100,-34,4,34,46,-70,10][i]} ${[-210,-140,-90,-110,-170,-120,-180,-100,-100][i]})"`))
+ +P('M-176-44Q-120-54-96-66Q-60-48-30-68Q0-52 28-74Q56-62 84-88','none',`stroke="${INK}" stroke-width="18"`)+P('M-174-45Q-120-54-96-66Q-60-48-30-68Q0-52 28-74Q56-62 82-87','none',`stroke="${C.snow}" stroke-width="11"`)
+ +P('M-38-352Q0-336 34-352L30-262Q0-252-30-262Z',C.lapis)+P('M-24-350L2-300L24-350Z',C.snow)+P('M-30-268Q0-256 30-268','none',`stroke="${INK}" stroke-width="16"`)+P('M-30-268Q0-256 30-268','none',`stroke="${C.gold}" stroke-width="9"`)
+ +B(-11,-384,22,38,C.skin)
+ +P('M-32-428Q-34-452-6-456Q30-456 32-424Q40-416 34-408Q30-372 4-370Q-26-374-32-428Z',C.skin)
+ +P('M-42-404Q-52-436-24-462L18-468Q-14-444-24-412Z',C.gold)+P('M-44-410L-126-586L20-466Q-24-450-44-410Z',C.verm)+P('M-62-450L-20-494M-82-492L-52-522','none',`stroke="${C.leaf}" stroke-width="7"`)
+ +P('M0-426Q8-434 16-426Q8-420 0-426ZM24-426Q29-432 33-426Z','#fff','stroke-width="2.5"')+O(10,-426,3.5,INK,'stroke="none"')+O(29,-426,3,INK,'stroke="none"')+P('M-2-438Q8-446 18-438M20-424L30-406L20-404M12-392Q18-386 26-391','none','stroke-width="3"')+O(4,-402,8,C.rose,'stroke="none"')
+ +T('M28-332Q62-300 74-250',24,C.lapis)+P('M56-300L98-250Q90-190 74-170Q66-220 44-280Z',C.verm)+O(80,-240,12,C.skin);
+const helm=()=>P('M-40-300Q-42-370 0-378Q42-370 40-300Q0-284-40-300Z',C.steel)+P('M4-378Q42-370 40-300Q24-292 6-290Z','url(#hat)','opacity=".35" stroke="none"')+P('M-8-338H42M6-376V-292','none','stroke-width="6"')+N(6,i=>O(16+i%3*9,-322+(i>2)*12,2.5,INK,'stroke="none"'))+P('M0-378Q-6-440-70-430Q-40-420-46-396Q-76-400-90-370Q-40-384 0-378Z',C.verm);
+const knight=(arms='',walk=0)=>A(walk?'legA':'',T('M-16-120V-20',26,C.steel)+P('M-32-6V-26Q-10-34 6-18L30-6Z',C.steel),'')+A(walk?'legB':'',T('M22-120V-20',26,C.steel)+P('M6-6V-26Q28-34 44-18L68-6Z',C.steel))
+ +P('M-46-276Q0-262 46-276L62-88Q40-104 20-88Q0-104-20-88Q-40-104-60-88Z',C.snow)+P('M0-268V-96Q20-88 20-88Q40-104 62-88L46-276Q20-266 0-268Z',C.verm)+G(0,-200,1,P(star(26,8),C.gold))+P('M-54-150Q0-138 56-150','none','stroke-width="10"')+helm()+arms;
+const snail=(hat='')=>P('M-190-4Q-120-46-40-40L90-44Q120-60 118-120Q122-160 156-156Q190-148 184-110Q176-20 110-4Z',C.rose)+P('M-150-14H100','none','stroke-width="3" stroke-dasharray="14 10"')
+ +T('M140-150Q134-190 122-206',7,C.rose)+T('M166-148Q178-184 192-196',7,C.rose)+O(120,-210,10,'#fff')+O(194,-200,10,'#fff')+O(123,-210,4,INK)+O(197,-200,4,INK)+P('M150-110Q166-104 178-112')
+ +O(-30,-124,104,C.gold)+P('M-30-124m-10 0a14 14 0 0 1 26-6a34 34 0 0 1-54 26a54 54 0 0 1 80-74a78 78 0 0 1-96 122','none','stroke-width="9"')+N(12,i=>O(-30+92*Math.cos(i*.52),-124+92*Math.sin(i*.52),5,C.verm,'stroke-width="2"'))+hat;
+const hare=(extra='')=>P('M-24-150Q-60-250-36-282Q-10-262-4-160ZM6-156Q0-256 30-280Q48-250 28-148Z',C.stone)+P('M-20-168Q-40-240-34-262Q-18-240-10-168Z',C.rose,'stroke-width="2"')+P('M-60 20Q-70-70-30-96H34Q70-66 60 20Z',C.verm)+P('M-2-92V20','none',`stroke="${C.gold}" stroke-width="8"`)+E(2,-130,46,42,C.stone)+E(34,-116,24,18,C.snow)+O(16,-140,7,'#fff')+O(18,-140,4,INK)+O(56,-122,6,C.rose)+extra;
+const cat=()=>P('M-60 20Q-70-70-30-96H34Q70-66 60 20Z',C.lapis)+P('M-44-140L-40-196L-10-168H18L46-196L48-140Z','#6f5a55')+E(2,-134,50,42,'#6f5a55')+E(2,-118,24,16,C.snow)+P('M-26-142Q-16-154-6-142Q-16-136-26-142ZM12-142Q22-154 32-142Q22-136 12-142Z',C.leaf,'stroke-width="3"')+P('M-16-146V-138M22-146V-138M-3-122L2-116L8-122M2-116V-108M-20-116L-62-124M-20-110L-60-106M24-116L66-124M24-110L64-106','none','stroke-width="3"')
+ +`<g transform="translate(0 -40) rotate(-28)">${B(20,-12,130,22,'#6b4028')}${P('M145-14L176-40L182-26L152 10Z','#6b4028')}${P('M40 0Q20-52-40-50Q-96-40-96 0Q-96 40-40 50Q20 52 40 0Z','#c98a3a')}${O(-26,0,17,C.ox)}${P('M-70-5H150M-70 5H150','none','stroke-width="2"')}</g>`+A('bob',E(-24,-34,17,14,'#6f5a55'),'animation-duration:.25s')+E(84,-82,15,14,'#6f5a55');
+const burst=(r,a,b)=>N(16,i=>`<g transform="rotate(${i*22.5})"><path d="M0-${r*.2}Q${i%2?8:-8}-${r*.6} 0-${r*(i%2?.72:.92)}" fill="none" stroke="${i%2?a:b}" stroke-width="7" stroke-linecap="round"/><path d="${star(i%2?9:15,i%2?4:6)}" transform="translate(0 -${r*(i%2?.8:1)})" fill="${i%2?b:a}" stroke-width="2"/></g>`)+P(star(r*.18,8),'#fff6df','stroke-width="2"');
+
+const wing=(o={})=>A('rock',P('M-20-150Q-90-300-250-280Q-210-240-216-206Q-176-214-158-176Q-120-180-100-130Q-60-140-20-90Z',C.lapis)+P('M-20-150Q-120-230-216-206M-20-140Q-90-190-158-176M-20-130L-100-130','none','stroke-width="4"'),`animation-duration:${o.fly?.35:.9}s`);
+const dragon=(o={})=>
+  T('M-120-40Q-250 10-270-60Q-280-130-220-120',30,C.verm)+P('M-236-138L-170-150L-196-92Z',C.gold)
+  +(o.nw?'':wing(o))
+  +T('M-90-60Q0-120 70-90',110,C.verm)+T('M80-90Q160-130 120-200Q90-250 140-280',54,C.verm)+N(5,i=>P(`M${[92,122,130,112,104][i]} ${[-88,-112,-150,-194,-232][i]}q22 6 34 -8`,'none',`stroke="${C.leaf}" stroke-width="7"`))
+  +N(6,i=>P('M-16 0L0-34L16 0Z',C.gold,`transform="translate(${[-130,-92,-50,-6,36,72][i]} ${[-92,-116,-134,-144,-146,-170][i]}) rotate(${[-40,-25,-14,-4,-10,-55][i]})"`))
+  +T('M-80-30L-96 12L-60 12',26,C.verm)+T('M50-40L40 14L78 14',26,C.verm)
+  +`<g transform="translate(150 -290) rotate(-8)">${P('M-40-20Q-70-60-54-84Q-40-50-14-40ZM-14-30Q-30-76-4-92Q-4-54 14-38Z',C.gold)}${P('M-46 10Q-50-44 6-42Q40-38 62-26Q100-34 112-14Q108 2 70 2L40 6L88 22Q60 44 10 34Q-34 34-46 10Z',C.verm)}${P('M52 3l6 12l8-10l7 12l8-15','#fff')}${O(16,-20,11,C.leaf)}${O(19,-20,4,INK)}${O(98,-18,4,INK)}${o.fire?`<g transform="translate(112 10)"><g style="animation:fire .35s steps(3) infinite alternate">${P('M0-14Q60-70 120-46Q100-30 170-20Q110-6 150 26Q80 12 60 34Q40 4 0 8Z',C.verm)}${P('M6-6Q50-36 90-26Q76-14 116-8Q70 0 50 12Q30 0 6 4Z',C.leaf)}</g></g>`:''}${o.hat?P('M-20-44L14-128L44-38Z',C.lapis)+O(14,-130,12,C.leaf):''}${o.tear?A('',P('M22-6Q10 14 22 18Q34 14 22-6Z','#bfe0f2'),'animation:fall 3s linear infinite'):''}</g>`;
+const midnight=(s=1)=>`<g transform="scale(${s})">${A('spin',N(12,i=>`<g transform="rotate(${i*30})">${P('M-7-50L0-88L7-50Z',C.leaf,'stroke-width="3"')}</g>`),'animation-duration:12s')}${O(0,0,48,C.gold)}${O(0,0,37,C.night)}<text y="14" text-anchor="middle" font-size="36" fill="${C.leaf}" stroke="none" style="font-family:'IM Fell English',serif;font-weight:400">XII</text></g>`;
+const cloud=(f='#dfe6f3')=>P('M-120 30Q-160 20-140-10Q-130-40-90-30Q-80-74-30-62Q0-96 44-66Q90-80 100-36Q150-40 148 0Q150 30 120 30Z',f)+P('M-96-4Q-84-24-64-12M-24-34Q-4-54 16-34M58-14Q76-32 94-12','none','stroke-width="3"');
+const owl=()=>P('M-60 80Q-90-20-62-84L-48-128L-18-96H18L48-128L62-84Q90-20 60 80Q0 112-60 80Z','#8a5a3a')+P('M-34 70Q-54 0 0-22Q54 0 34 70Q0 92-34 70Z',C.parch)+N(6,i=>P(`M${[-20,4,-28,-8,14,-6][i]} ${[8,8,30,30,30,52][i]}q8 14 16 0`,'none','stroke-width="3"'))+[-30,30].map(x=>O(x,-54,29,C.leaf)+G(x,-54,1,A('',O(0,0,13,INK),'animation:blink 4s infinite'))).join('')+P('M-9-44H9L0-22Z',C.verm)+P('M-62-40Q-104 10-66 72M62-40Q104 10 66 72','none');
+const eyes=(x,y,r,d)=>G(x,y,1,A('',O(-r*1.4,0,r,C.leaf)+O(r*1.4,0,r,C.leaf)+O(-r*1.4,0,r*.4,INK)+O(r*1.4,0,r*.4,INK),`animation:blink ${3+d}s -${d*2}s infinite`));
+const trunk=(x,w,f)=>P(`M${x-w} 910Q${x-w*.4} 600 ${x-w*.5}-10H${x+w*.5}Q${x+w*.4} 600 ${x+w} 910Z`,f)+P(`M${x+w*.1}-10Q${x+w*.1} 600 ${x+w*.4} 910H${x+w}Q${x+w*.4} 600 ${x+w*.5}-10Z`,'url(#hat)','opacity=".4" stroke="none"')+P(`M${x-6} 420q-10 40 4 90M${x+6} 640q-10 40 4 80`,'none','stroke-width="3"');
+const sea=(y,f,d)=>A('',P(`M-10 ${y}${N(12,()=>'q40-54 80 0t80 0'.replace('t80 0','q40-54 80 0'))}V910H-10Z`,f)+P(`M-10 ${y+34}${N(12,()=>'q40-40 80 0q40-40 80 0')}`,'none','stroke-width="3" stroke="#dfe6f3"'),`animation:wave ${d}s linear infinite`);
+const chair=()=>P('M-50 0V-90H50V0M-50-90V-230Q0-270 50-230V-90Z',C.ox)+P('M-34-104V-216Q0-242 34-216V-104Z','url(#dRed)')+P('M-58-104H58V-84H-58Z',C.verm)+P('M-50-84V0M50-84V0','none','stroke-width="14"')+P('M-50-84V0M50-84V0','none',`stroke="${C.gold}" stroke-width="7"`);
+const cave=()=>B(0,0,1600,900,'#2a1a38')+B(0,0,1600,900,'url(#hat)','opacity=".12" stroke="none"')+P('M260 910V480Q330 130 800 100Q1290 130 1350 480V910Z','#4a3560')+P('M940 220Q1040 160 1130 260Q1160 340 1090 380Q960 380 930 310Z',C.night)+P(star(14,6),C.leaf,'stroke-width="2" transform="translate(1040 270)"')
+ +N(9,i=>P(`M${310+i*120} ${[250,150,90,70,60,80,110,170,280][i]}l28 ${90+rnd(i)*70}l28-${100+rnd(i)*50}Z`,'#2a1a38'))
+ +P('M-10 910V800Q200 740 420 770Q560 690 800 740Q1040 690 1200 770Q1420 740 1610 800V910Z',C.gold)+N(70,i=>{const x=60+rnd(i)*1480;return E(x,800+rnd(i+50)*90,17,9,i%4?C.leaf:C.gold,'stroke-width="2.5"')})+[[330,780],[1290,780],[1180,770]].map(([x,y],i)=>G(x,y,1,P('M-34-70H34Q34-10 8-4V26H28V36H-28V26H-8V-4Q-34-10-34-70Z',i%2?C.steel:C.leaf)+O(0,-44,9,C.verm))).join('');
+
+/* ---------- pictures used by the play below ---------- */
+const base=[
+{a:'A snowy medieval town at night under a moon with a face',draw:()=>
+ B(0,0,1600,900,'url(#sky)')+stars(46)+G(1010,190,1,A('rock',moon()))
+ +P('M-10 640Q200 520 420 620T860 590T1300 600T1610 560V910H-10Z','#5876b5')+P('M-10 640Q200 520 420 620T860 590T1300 600T1610 560V910H-10Z','url(#hat)','opacity=".12"')
+ +town()+P('M-10 780Q240 740 480 776T960 770T1610 764V910H-10Z',C.snow)+P('M740 772Q700 820 780 850T700 910H880Q900 860 850 838T850 772Z','#cbb88f')+tree(90,850,1.3)+tree(560,868,.7)+tree(1040,862,.75)+tree(1500,850,1.4)+tree(330,880,1)+tree(1280,884,1.05)+flakes(46)},
+{a:'Two rabbits present an enormous red heeled shoe on a cushion beneath a gothic arch',draw:()=>
+ B(0,0,1600,900,'url(#dRed)')+[-1,1].map(s=>G(800,0,1,B(400,60,260,700,C.lapis)+P('M430 760V300Q430 170 530 110Q630 170 630 300V760Z','url(#dGold)')+G(530,330,1.25,A('rock',P('M0-90V-50')+(s<0?T('M-20-50V60Q-20 90 30 92',30,C.parch)+`<path d="M-20-50V60Q-20 90 30 92" fill="none" stroke="${C.verm}" stroke-width="30" stroke-dasharray="14 14"/>`:P('M-40-20Q0-90 40-20','none','stroke-width="9"')+P('M-60-20H60L74 70Q0 92-74 70Z',C.verm)+P('M-60-20Q0 50 60-20Z',C.ox)+O(0,16,10,C.leaf)))+B(-100,140,200,16,'#6b4028'))+G(530,690,1,s<0?B(-34,-94,68,90,'#8fb0c9')+B(-14,-122,28,28,C.gold)+O(0,-134,16,C.verm)+P(star(20,8),C.leaf,'transform="translate(0 -48)"'):G(-30,-46,1,shoe(C.lapis)))+B(410,690,240,16,'#6b4028'),`scale(${s} 1)`)).join('')
+ +P('M440 910V330Q440 130 800 40Q1160 130 1160 330V910Z',C.gold)+P('M480 910V340Q480 170 800 88Q1120 170 1120 340V910Z',C.night)
+ +G(800,440,1,A('spin',N(24,i=>`<g transform="rotate(${i*15})">${P('M-12-150L0-330L12-150Z',i%2?C.leaf:C.verm,'stroke-width="3"')}</g>`)))
+ +B(-10,760,1620,150,'url(#tile)')+B(640,690,320,130,C.stone)+B(610,670,380,30,C.parch)+B(620,810,360,28,C.parch)+G(800,758,1,P(star(36,8),C.verm))
+ +P('M620 672Q600 612 640 610Q800 636 960 610Q1000 612 980 672Q800 650 620 672Z',C.lapis)+O(622,642,14,C.gold)+O(978,642,14,C.gold)
+ +G(622,426,1,A('bob',G(0,0,4,`<g stroke-width="1.7">${shoe()}</g>`),'animation-duration:1.6s'))
+ +G(570,868,.86,A('rock2',hare(T('M40-60Q80-96 96-150',18,C.stone)+B(82,-196,44,40,C.leaf))))+G(1030,868,.86,A('rock',hare(T('M40-60Q80-96 96-150',18,C.stone)+B(82,-196,44,40,C.leaf)),''),'scale(-1 1)')
+ +[[640,250,0],[960,250,.4],[800,190,.8]].map(([x,y,d])=>G(x,y,1,A('flick',P(star(26,4,.25),'#fff6df'),`animation-delay:-${d}s`))).join('')},
+{a:'A knight with a lance jousts a giant snail while a lady in red shoes walks past',draw:()=>
+ B(0,0,1600,900,'url(#dGold)')+G(800,180,.8,sun())+P('M-10 520Q160 400 380 500T820 470T1240 480T1610 420V910H-10Z',C.lapis)+tower(250,500,60,130,C.parch,C.verm,1)+tower(1380,470,64,150,C.parch,C.verm,2)
+ +P('M-10 610Q300 540 700 600T1610 560V910H-10Z','#7f97c4')+G(800,622,.62,A('',lady(),'animation:walk 15s linear infinite'))
+ +P('M-10 640Q400 590 800 634T1610 620V910H-10Z',C.snow)+P('M-10 720Q400 680 800 716T1610 700V730Q1200 730 800 746T-10 750Z','#d9c596','stroke-width="3"')
+ +N(9,i=>G(90+i*180,780+rnd(i)*90,.8,T('M0 0Q-6-30 0-60',5,'#3f6b52')+N(5,j=>`<g transform="translate(0 -66) rotate(${j*72})">${E(0,-13,8,12,i%2?C.verm:C.lapis,'stroke-width="2.5"')}</g>`)+O(0,-66,7,C.leaf,'stroke-width="2.5"')))
+ +G(1010,800,1.12,A('',snail(),'animation:joust 2.4s steps(9) infinite'),'scale(-1 1)')
+ +G(570,810,1.05,A('',A('rock',knight(T('M-36-250Q-70-200-20-190',22,C.steel)+`<g transform="translate(-20 -196) rotate(-6)">${B(-110,-9,380,18,C.verm)}${N(9,i=>P(`M${-90+i*40}-9l18 18`,'none',`stroke="${C.snow}" stroke-width="8"`))}${P('M270-16L324 0L270 16Z',C.steel)}</g>`+T('M36-250Q60-210 26-194',22,C.steel))),'animation:flinch 2.4s steps(9) infinite'))
+ +tree(130,840,1.3)+tree(1490,840,1.35)},
+{a:'A lady and a knight dance in a great hall while a hare and a cat play music in the gallery',draw:()=>
+ B(0,0,1600,900,'url(#dBlue)')+[130,1470].map((x,i)=>P(`M${x-90} 640V260Q${x-90} 150 ${x} 90Q${x+90} 150 ${x+90} 260V640Z`,C.night)+G(x,280,.55,i?moon():sun())+P(`M${x} 90V640M${x-90} 440H${x+90}`,'none',`stroke-width="6"`)).join('')
+ +G(660,330,.92,A('rock',hare(`<g transform="translate(58 -112) rotate(-10)">${B(0,-5,120,11,C.gold)}${P('M116-9L176-36V38L116 11Z',C.leaf)}</g>`+T('M40-60Q80-70 92-100',16,C.stone))),'scale(-1 1)')+G(930,330,.92,A('rock2',cat()))
+ +B(430,316,740,120,'#8a4a2a')+B(410,300,780,24,C.gold)+B(410,430,780,22,C.gold)+N(9,i=>P(`M${452+i*78} 428V370Q${452+i*78} 340 ${485+i*78} 334Q${518+i*78} 340 ${518+i*78} 370V428Z`,i%2?C.verm:C.lapis))
+ +[290,1310].map(x=>B(x-34,0,68,680,C.parch)+B(x+8,0,26,680,'url(#hat)','opacity=".35" stroke="none"')+B(x-50,640,100,40,C.stone)+P(`M${x-34} 200H${x+34}M${x-34} 420H${x+34}`,'none',`stroke="${C.verm}" stroke-width="14"`)).join('')
+ +N(9,i=>P(`M${i*178-10} 60Q${i*178+79} 130 ${i*178+168} 60`,'none',`stroke="#3f6b52" stroke-width="16"`)+O(i*178+79,95,13,C.verm))
+ +B(-10,670,1620,240,'url(#tile)')+P('M-10 670H1610')
+ +[400,1200].map(x=>G(x,0,1,P('M0 0V170')+P('M-90 170H90L70 196H-70Z',C.gold)+N(3,i=>B(-76+i*66,130,18,42,C.snow)+A('flick',P(`M${-67+i*66} 128q-16-20 0-44q16 24 0 44Z`,C.leaf),`animation-delay:-${i*.5}s`)))).join('')
+ +G(650,806,.86,A('bob',A('',lady(),'animation:twirl 4s steps(1) infinite')))+G(890,806,1,A('bob',A('',knight(T('M36-250Q80-280 96-330',22,C.steel)+T('M-36-250Q-80-230-104-250',22,C.steel),1),'animation:twirl 4s steps(1) -2s infinite'),'animation-delay:-.4s'))
+ +G(1235,874,.8,A('bob',dragon({hat:1}),'animation-duration:.6s'),'scale(-1 1)')},
+{a:'A great astronomical clock turns to midnight beneath a swinging bell',draw:(m='stop')=>
+ B(0,0,1600,900,'url(#dNight)')+[[170,250,150],[1430,250,150],[250,690,190],[1350,690,190]].map(([x,y,r],i)=>G(x,y,1,A('',N(12,j=>`<g transform="rotate(${j*30})">${B(-r*.12,-r*1.16,r*.24,r*.3,C.gold)}</g>`)+O(0,0,r,C.gold)+O(0,0,r*.72,i%2?C.verm:C.ox)+N(6,j=>`<g transform="rotate(${j*60})">${B(-r*.07,-r*.75,r*.14,r*.75,C.gold)}</g>`)+O(0,0,r*.2,C.leaf),`animation:spin ${i%2?14:18}s steps(48) infinite ${i%2?'reverse':''}`))).join('')
+ +`<g transform="translate(160 180) scale(.8)">`+B(430,130,740,780,C.stone)+B(1080,130,90,780,'url(#hat)','opacity=".3" stroke="none"')+P('M400 134L800-120L1200 134Z',C.verm)+B(410,120,780,30,C.gold)
+ +P('M720 134V60Q720-10 800-40Q880-10 880 60V134Z',C.night)
+ +G(800,500,1,O(0,0,335,C.gold)+O(0,0,312,C.lapis)+N(60,i=>`<path d="M0-306V${i%5?-296:-284}" stroke="${C.leaf}" stroke-width="${i%5?3:7}" transform="rotate(${i*6})"/>`)
+  +['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].map((n,i)=>`<text transform="rotate(${i*30}) translate(0 -236)" text-anchor="middle" font-size="54" fill="${C.leaf}" stroke="none" style="font-family:'IM Fell English',serif;font-weight:400">${n}</text>`).join('')
+  +O(0,0,212,C.gold)+O(0,0,198,'url(#sky)')+N(14,i=>P(star(6+i%3*3,4),C.leaf,`stroke-width="1.5" transform="rotate(${i*26}) translate(0 -174)"`))+G(0,0,.82,sun())
+  +A('',P('M-9 30V-150Q-34-176 0-222Q34-176 9-150V30Z',C.verm),'transform:rotate(-1deg)')+(m==='stop'?A('',A('',P('M-7 40V-240L0-292L7-240V40Z',C.snow),'animation:tremble .12s linear 5s infinite alternate'),'transform:rotate(-6deg);animation:stuck 5s steps(10) both'):`<g id="minute" style="transform:rotate(-6deg)">${P('M-7 40V-240L0-292L7-240V40Z',C.snow)}</g>`)+O(0,0,17,C.gold))
+ +G(800,-6,1,`<g id="bell">`+P('M-14 0H14V20Q50 30 52 92L66 116H-66L-52 92Q-50 30-14 20Z',C.leaf)+(m==='stop'?`<text y="92" text-anchor="middle" font-size="64" fill="${C.verm}" stroke-width="3">?</text>`:G(-24,118,.85,shoe()))+'</g>')
+ +'</g>'+(m==='stop'?'':N(12,i=>{const a=(i+1)*30*Math.PI/180;return G(800+330*Math.sin(a),580-330*Math.cos(a),1,A('',P(star(34,8),C.leaf),'opacity:0').replace('class=""',`id="st${i+1}"`))}))},
+{a:'Happy New Year 2027 in illuminated letters above a red dragon, Odile and the snail, lighting fireworks over the town',draw:()=>
+ B(0,0,1600,900,'url(#sky)')+stars(50,500)
+ +[[210,230,150,0],[1390,220,160,.7],[440,150,110,1.4],[1170,140,115,2],[300,480,110,2.5],[1310,480,120,1]].map(([x,y,r,d],i)=>G(x,y,1,A('',burst(r,[C.verm,C.leaf,'#fff6df'][i%3],[C.leaf,C.rose,C.verm][i%3]),`animation:boom 3s steps(18) -${d}s infinite`))).join('')
+ +`<g id="sparks"></g>`+G(0,110,1,`<g opacity=".95">${town()}</g>`)+P('M-10 890Q300 800 560 850Q800 730 1060 850Q1320 810 1610 880V910H-10Z',C.snow)
+ +G(715,850,1.02,
+dragon({fire:1}))+G(1085,872,.46,lady(0),'scale(-1 1)')+G(800,896,.42,A('',snail(P('M126-160L150-240L182-158Z',C.lapis)+O(150,-244,11,C.leaf)),'animation:crawl 24s linear both'))
+ +`<g text-anchor="middle"><text x="800" y="188" font-size="102" fill="${C.leaf}" stroke-width="12" paint-order="stroke">Happy New Year</text>`
+ +[...'2027'].map((n,i)=>G(800+(i-1.5)*168,340,1,A('',P('M-40-90V-128M40-90V-128','none','stroke-width="5"')+B(-76,-100,152,196,C.gold)+B(-64,-88,128,172,i%2?'url(#dBlue)':'url(#dRed)')+`<text y="62" font-size="178" fill="${C.leaf}" stroke-width="12" paint-order="stroke">${n}</text>`,`animation:drop .8s ${.7+i*.25}s both`))).join('')+'</g>'}
+];
+
+/* ---------- the play: act = curtain card, m = music, lamp = lantern scene ---------- */
+const forest=()=>B(0,0,1600,900,'#1a2f4a')+[260,470,900,1130,1380].map(x=>trunk(x,44,'#31506b')).join('')+N(14,i=>eyes(120+rnd(i+2)*1360,120+rnd(i+31)*460,6+rnd(i)*7,rnd(i+9)*4))+[120,610,1240,1520].map(x=>trunk(x,70,'#3b2a3f')).join('')
+ +P('M600 330Q820 380 1090 320L1100 350Q820 420 600 372Z','#3b2a3f')+G(890,262,1.25,A('rock',owl(),'animation-duration:3s'))+P('M-10 810Q400 760 800 800T1610 790V910H-10Z','#54708a')+N(8,i=>G(150+i*190,850+rnd(i)*30,1,T('M0 0V-26',13,C.snow)+P('M-36-24Q-30-66 0-68Q30-66 36-24Z',C.verm)+O(-10,-44,5,C.snow,'stroke-width="2"')+O(12,-38,5,C.snow,'stroke-width="2"')))
+ +G(720,836,.72,A('bob',lady()+T('M84-240V-220',4,C.gold)+B(68,-216,32,44,C.leaf)+P('M62-216L84-240L106-216Z',C.ox)));
+const voyage=()=>B(0,0,1600,900,'url(#sky)')+stars(40,420)+G(300,170,1,cloud())+G(1330,150,.8,cloud())
+ +G(1090,650,1,A('bob',P('M-190 60Q-200-90-20-110Q170-110 260 0Q300-60 270-130Q330-110 350-60Q390-100 440-90Q420-20 330 20Q260 110 60 120Z',C.lapis)+P('M-186 40Q-60 60 60 20Q20 110-120 110Z',C.snow)+P('M-160 48L-140 100M-120 52L-104 104M-80 50L-66 104M-40 42L-30 104','none','stroke-width="3"')+P('M-130-22Q-112-38-94-22Q-112-10-130-22Z','#fff')+O(-110,-22,6,INK)+P('M-136-40Q-112-56-88-40','none')+[-1,1].map(d=>P(`M-20-112Q${-20+d*4}-190 ${-20+d*56}-196Q${-20+d*86}-190 ${-20+d*80}-150`,'none','stroke="#bfe0f2" stroke-width="13" stroke-linecap="round"')).join(''),'animation-duration:2s'))
+ +sea(640,'#3a66ad',9)+G(690,700,1,A('',P('M150-60V-560')+P('M156-540Q330-420 156-250Q190-400 156-540Z',C.snow)+P('M144-540Q-20-400 144-240Q120-390 144-540Z',C.snow)+P('M150-560l60 18l-60 20',C.verm)+G(-46,60,.72,lady(0))+G(-100,-90,3.3,`<g stroke-width="1.8">${shoe()}</g>`),'animation:sail 2.2s ease-in-out infinite alternate'))+sea(750,'#2b5297',7)+sea(830,C.night,5);
+const moonclimb=()=>B(0,0,1600,900,'url(#sky)')+stars(60,860)+N(7,i=>{const x=[130,300,470,1130,1290,1420,1540][i],h=120+rnd(i)*330;return P(`M${x} 0V${h}`,'none','stroke-width="3"')+G(x,h,1,A('rock',P(star(34,i%2?5:8),i%2?C.leaf:C.verm)))})
+ +G(910,360,2.5,A('rock',`<g stroke-width="2">${moon()}</g>`,'animation-duration:5s'))+T('M560 900L700 330',10,'#a8703c')+T('M650 900L790 330',10,'#a8703c')+N(10,i=>T(`M${574+i*14.7} ${840-i*56}H${666+i*14.7}`,8,'#c98a3a'))+G(668,640,.62,A('bob',lady()))+[[380,850,1.5],[700,890,1.6],[1080,860,1.7],[1400,880,1.5],[180,900,1.3]].map(([x,y,k])=>G(x,y,k,cloud())).join('');
+const lair=(o,x='')=>cave()+G(735,850,1.12,dragon(o))+x;
+const flight=()=>B(0,0,1600,900,'url(#sky)')+stars(50,600)+G(1050,200,.9,moon())+G(400,500,.5,town())+P('M-10 880Q800 850 1610 880V910H-10Z',C.snow)+N(4,i=>G(800,[230,420,120,520][i],[.8,1.1,.6,.9][i],A('',cloud('#a9bbdc'),`animation:past ${[9,6,12,7][i]}s linear -${i*2.6}s infinite`)))
+ +G(750,650,1.05,A('bob',G(14,10,.62,lady(0))+dragon({fly:1})+P('M70 10L96 34','none','stroke-width="8"')+G(100,62,.75,midnight())+G(-52,30,1,P('M0 0q-30 40-90 20','none')),'animation-duration:.7s'))+N(3,i=>G(800,[720,840,780][i],[1.4,1.8,1.2][i],A('',cloud(),`animation:past ${[4,3.2,5][i]}s linear -${i*1.7}s infinite`)));
+const scenes=[
+{act:['Act one','Midnight Is Missing'],n:0,t:'On the last night of the old year, every candle in town was lit, and every eye was on the clock.'},
+{n:4,m:'stop',t:'At one minute to twelve, it stopped. Somebody had stolen midnight clean out of the bell, and without midnight the old year could never end.'},
+{n:1,t:'Odile the shoemaker had one red pair left. Her rabbits had been polishing them since noon. “Take these,” they said. “Red always knows the way.”'},
+{act:['Act two','The Long Way North'],n:2,t:'On the road, a knight was losing to a snail. “Have you seen midnight?” asked Odile. The snail pointed north with one eye. She invited it to the ball, and it set off at once.'},
+{lamp:1,m:'dark',draw:forest,a:'Odile carries a lantern through a dark wood full of blinking eyes, watched by an owl',t:'In the wood, a hundred eyes opened. “Midnight was not stolen for gold,” said the owl. “It was taken by somebody nobody asks.” Move your lantern and look around.'},
+{draw:voyage,a:'Odile sails a boat shaped like a red shoe past a whale',t:'The road ran out at the winter sea, so she borrowed a boat. It was a size too large. A whale swam beside her and asked, very politely, what a party was like.'},
+{draw:moonclimb,m:'dark',a:'Odile climbs a ladder to an enormous moon with a face',t:'At the edge of the world she climbed up to ask the moon. “I saw him take it,” said the moon. “He watches your windows every year. He always goes home before the singing.”'},
+{act:['Act three','The Uninvited Guest'],lamp:1,m:'dark',choice:1,draw:()=>lair({},G(735,800,.95,A('flick',midnight()))+G(1090,876,.62,lady(0),'scale(-1 1)')),a:'In a dark cave a red dragon guards a glowing golden disc marked twelve',t:'And there, under the mountain, lay the dragon, curled round midnight as if it were the last warm thing on earth. What should Odile do?'},
+{side:1,m:'dark',draw:()=>lair({},G(735,800,.95,midnight())+G(960,880,.85,chair())+G(1095,880,.64,A('rock2',lady(0)),'scale(-1 1)')),a:'The dragon has offered Odile a red velvet chair',t:'Odile put up her fists. The dragon looked at them for a while, sighed, and fetched her a chair. It is very hard to fight somebody who has fetched you a chair. So she asked him why.'},
+{m:'dark',draw:()=>lair({tear:1},G(735,800,.95,midnight())+G(1095,880,.64,lady(0),'scale(-1 1)')+G(985,725,.85,A('rock',B(-62,-42,124,84,C.snow)+P('M-62-42L0 12L62-42','none')+O(0,10,15,C.verm)))+N(5,i=>G(925+i*36,520-i%2*40,1,A('',P('M0 20Q-40-10-20-30Q-4-38 0-18Q4-38 20-30Q40-10 0 20Z',C.verm),`animation:heart 4s ${i*.8}s linear infinite both`)))),a:'Odile hands the weeping dragon an invitation',t:'“Nine hundred New Years,” said the dragon, “and never one invitation. I thought if I kept midnight, you would have to come and see me.” So Odile sat down and wrote him one.'},
+{draw:flight,m:'fly',a:'Odile rides the flying dragon over the town, with midnight in his claws',t:'They flew home so fast that the stars had to duck. The dragon held midnight tight. He had never been on a guest list before, and he held it a little too tight.'},
+{n:4,mode:'ring',m:'none',ring:1,t:'Midnight was bent quite out of shape and would not ring. So Odile took off one red shoe and hung it in the bell. Now it needs you: click twelve times to ring in the new year!'},
+{n:3,m:'dance',t:'How they danced! The hare blew, the cat plucked, the knight lost his place, and the dragon trod on everyone. Nobody minded at all.'},
+{n:5,m:'dance',last:1,t:'Happy New Year! And just as the last song ended, the snail arrived, exactly on time. Save a chair for whoever nobody asked. Click the sky for more fireworks.'}
+].map(x=>x.draw?x:{...x,a:base[x.n].a,draw:()=>base[x.n].draw(x.mode)});
+const total=scenes.filter(x=>!x.side).length,numOf=i=>scenes.slice(0,i+1).filter(x=>!x.side).length;
+const glyph={"hny": "M-362.8 -66.7Q-346.7 -75.8 -331.8 -83.9Q-319.3 -78.3 -307.9 -75.7L-323.1 -65.1Q-326.6 -65.9 -329.7 -67.5Q-332.7 -69 -335 -69.6Q-337.3 -70.1 -339 -70.1Q-340.8 -70.1 -342.2 -68.4Q-343.6 -66.6 -343.6 -65.1Q-343.6 -63.7 -343.5 -63.1L-343.6 -48.2L-323.6 -60.7Q-310.2 -48.7 -298.8 -32.8Q-303.4 -19.4 -309.4 -7Q-315.5 5.4 -325 15.8Q-329.1 20.3 -332.9 20.3Q-335.1 20.3 -336.9 18.9Q-338.7 17.6 -340.1 16.3Q-341.5 15 -342.9 13.7Q-327.7 10 -321.7 -1.6Q-317.5 -9.6 -317.5 -17.6Q-317.5 -21.2 -318.6 -25.7Q-319.6 -30.3 -325.6 -39.6Q-329.3 -45.6 -334.3 -45.6Q-337.3 -45.6 -340.8 -43.5Q-341.7 -42.9 -343.6 -41.7L-343.7 -25.2Q-343.8 -23 -342.5 -22.3Q-341.3 -21.7 -339.4 -21Q-337.5 -20.3 -334.4 -19.3Q-331.2 -18.3 -326.8 -18.3L-338.8 -1.7Q-353.2 -4.9 -363.5 -10.2Q-359.6 -24.9 -359.6 -39.1Q-359.6 -53.2 -362.8 -66.7ZM-295.6 -41.5 -274.3 -58.8 -250.1 -47.5Q-254.4 -43.8 -254.4 -39.2L-254.6 -21.1Q-254.6 -19.2 -252.7 -16.8Q-250.7 -14.5 -249 -13.1L-260 -1.7L-268.5 -10.4Q-271.6 -7.9 -274.7 -5.9Q-277.8 -3.8 -280.3 -1.6Q-288.5 -4.6 -295.6 -11Q-293.6 -13.6 -293.2 -18.5L-293.4 -35.1Q-293.4 -35.3 -293.4 -35.5Q-293.4 -38.7 -295.6 -41.5ZM-276.8 -45.7Q-280 -41 -280 -37.2V-23.8Q-280 -19.7 -278.5 -18Q-277.3 -16.2 -276.2 -14.8Q-275.1 -13.3 -272.8 -12.7L-268.3 -15.9V-41.1ZM-224.3 13.7Q-233.6 15.2 -243.5 21.8L-246.2 18.8Q-244.6 17.8 -241.7 12.2Q-238.8 6.5 -238.8 2L-238.7 -9.2L-246.4 -12.3Q-244.6 -16 -242.3 -18.8Q-240.1 -21.5 -238.5 -25L-238.5 -36.2Q-238.5 -40.6 -242.1 -43.1Q-245.7 -45.7 -247.1 -46.7L-234.8 -59.3L-224.3 -49.7L-216.6 -59.3Q-212.4 -57.5 -208.1 -52.8Q-198.9 -42.9 -197.2 -32.2Q-197 -30.9 -197 -29.8Q-197 -26.1 -199 -23.9L-217.2 -0.8L-224.9 -3.8L-224.9 -1.7Q-224.9 -1.3 -224.9 -0.5Q-224.9 0.2 -224.3 13.7ZM-224.5 -20.3Q-217 -16.8 -214.4 -16.8Q-213.9 -16.8 -213.6 -16.9Q-208.9 -18 -208.9 -22.9Q-208.9 -24.1 -209.1 -25.5Q-210.5 -32.5 -214 -37Q-217.6 -41.6 -221.6 -44.1Q-222.5 -42.7 -223.3 -41.1Q-224.2 -39.6 -224.2 -37.3ZM-172.7 13.7Q-182.1 15.2 -191.9 21.8L-194.6 18.8Q-193 17.8 -190.1 12.2Q-187.2 6.5 -187.2 2L-187.1 -9.2L-194.9 -12.3Q-193 -16 -190.8 -18.8Q-188.6 -21.5 -187 -25L-186.9 -36.2Q-186.9 -40.6 -190.5 -43.1Q-194.1 -45.7 -195.5 -46.7L-183.3 -59.3L-172.8 -49.7L-165 -59.3Q-160.8 -57.5 -156.6 -52.8Q-147.3 -42.9 -145.6 -32.2Q-145.4 -30.9 -145.4 -29.8Q-145.4 -26.1 -147.4 -23.9L-165.6 -0.8L-173.3 -3.8L-173.4 -1.7Q-173.4 -1.3 -173.4 -0.5Q-173.4 0.2 -172.7 13.7ZM-173 -20.3Q-165.4 -16.8 -162.8 -16.8Q-162.4 -16.8 -162 -16.9Q-157.3 -18 -157.3 -22.9Q-157.3 -24.1 -157.6 -25.5Q-158.9 -32.5 -162.5 -37Q-166 -41.6 -170.1 -44.1Q-171 -42.7 -171.8 -41.1Q-172.6 -39.6 -172.6 -37.3ZM-118.7 -1.9 -124.8 -4.6 -138 -8.7Q-134.7 -12.8 -134.7 -18.6L-134.3 -43.4Q-134.3 -46.2 -138.3 -48.7L-130 -59.1L-116.9 -50.4Q-117.5 -48.1 -118.6 -47.2Q-119.7 -46.2 -119.9 -44L-122.3 -18.3Q-122.5 -16.6 -120.1 -13.1Q-117.7 -9.5 -114.1 -9.4Q-108.4 -22.4 -108.1 -43.4Q-108 -46 -112.1 -48.7L-103.8 -59.1L-91.4 -50.4Q-92 -48.1 -92.7 -47.4Q-93.4 -46.8 -94.7 -40.7Q-96.1 -34.6 -100.6 -23.8Q-105.1 -13.1 -110.5 -3.8Q-115.9 5.5 -121.5 12.4Q-127.1 19.4 -131.5 21.7L-142.1 13Q-126.2 7.2 -118.7 -1.9ZM-26.9 -18.1 -36 -1.7Q-51.8 -9.7 -61.3 -14.6Q-49.2 -25.9 -47.8 -30.5Q-47.6 -31.3 -47.6 -32.4Q-47.6 -37.6 -52.1 -47.6Q-56.7 -57.6 -58.2 -61.4Q-59.7 -65.1 -59.7 -67.2Q-59.7 -69.2 -59 -70.7Q-57.5 -74 -51.8 -76.9Q-46.1 -79.7 -34.5 -83.9Q-32.9 -80.1 -32.1 -78.2Q-39.8 -75.7 -40.2 -71.9Q-40.2 -71.4 -40.2 -70.8Q-40.2 -67.3 -37.8 -62.1Q-32.8 -67.5 -27.2 -73.5Q-21.7 -79.6 -17.4 -83.9Q-10.8 -80.4 -4.1 -76.9Q2.6 -73.3 9.9 -70.8Q1 -64.8 0.6 -50.4L-0.1 -30.1Q-0.1 -29.5 -0.1 -28.9Q-0.1 -20.1 6.2 -18.1Q1.8 -9.9 -2.4 -1.7Q-10.3 -4.6 -13.4 -10.7Q-16.5 -16.9 -16.5 -27.9Q-16.5 -28.5 -16.5 -29.1L-16.3 -42.9Q-16.3 -47.9 -14.5 -51.6Q-12.7 -55.3 -9.9 -59.1Q-15.6 -63.3 -21.1 -63.3Q-27.2 -63.3 -34.7 -56.4L-34.6 -56.3Q-30.5 -48.6 -30.5 -43.6Q-30.5 -42.2 -30.8 -41Q-32.3 -35.5 -41.2 -23.9Q-36.1 -20.2 -26.9 -18.1ZM40.2 -1.7 14.1 -12.1Q15.5 -20.3 15.5 -29.2Q15.5 -38.1 13.8 -47.8L32.7 -58.9V-59.1L32.8 -59H32.9L54.1 -43.8L32 -20.5Q34.2 -17.8 37 -17.5Q39.7 -17.2 41.5 -17.2Q43.3 -17.2 45.7 -17.4Q48.1 -17.6 51.7 -17.7Q48.8 -13.7 45.9 -9.7Q43.1 -5.7 40.2 -1.7ZM31.2 -44.3Q28 -44.3 28 -35.7Q28 -30.7 29.6 -25.8Q29.6 -25.3 29.8 -25L38.6 -34.3Q39.5 -35.3 39.5 -36.3Q39.5 -37.2 38.6 -38.8Q37.6 -40.3 36.6 -41.3Q33.2 -44.3 31.2 -44.3ZM77.2 -50Q84.8 -58.4 85.4 -59.1L98.2 -49.7L105.3 -59.3Q109.1 -57.5 113 -52.8Q121.5 -42.9 123 -32.2Q123.2 -30.9 123.2 -29.8Q123.2 -26.1 121.4 -23.9L104.7 -0.8Q103.6 -1.1 95 -6.2Q86.4 -11.3 86.5 -11.5L77.2 -1.7L58.2 -14.2Q61.6 -18.8 61.7 -22.4L62 -43.2Q62 -44.9 60.4 -46Q58.8 -47.1 57.5 -48.1L65.5 -59.1ZM83.8 -16.2Q84.6 -18.1 84.8 -19.4Q85 -20.8 85 -25L85.1 -36.2Q85.1 -38.3 84.2 -40.2Q82.9 -41.5 82.2 -42.2Q81.6 -43 79.4 -44.4Q76 -42.1 75.9 -39.6L75.2 -24.4Q75.1 -21.7 78.4 -19.5Q81.8 -17.3 83.8 -16.2ZM97.9 -20.3Q104.9 -16.8 107.3 -16.8Q107.7 -16.8 108 -16.9Q112.3 -18 112.3 -23.1Q112.3 -24.2 112.1 -25.5Q110.8 -32.5 107.5 -37Q104.2 -41.6 100.6 -44.1Q98.3 -41.8 98.2 -38.5ZM190.8 30.9Q181.9 30.9 171.9 25.6Q167.9 23.5 163.2 23.5Q158.4 23.5 151.8 27.5L149.9 24.9Q153.6 15.6 158 11.5Q162.4 7.4 167.5 7.4Q170.4 7.4 175.2 9.2Q188.3 14.3 194.3 14.3Q205.5 14.3 207.2 7.2Q207.7 5.3 207.7 3Q207.7 0.6 206.6 -1.4Q205.5 -3.4 202.8 -10.8Q200.2 -18.3 200.2 -21.3Q200.2 -21.8 200.2 -22.3L181.6 -1.7Q176.9 -5.9 169.7 -9.1Q162.4 -12.3 154.3 -15.1Q165.2 -22.4 167.9 -31.8Q168.7 -34.4 168.7 -37.1Q168.7 -44.2 162.9 -52.7Q157.2 -61.2 157.2 -68.7Q157.2 -80.4 172 -88.9Q173.4 -88.1 174.9 -87.3Q176.4 -86.5 177.8 -85.6Q169.3 -79.7 169.3 -74.9Q169.3 -73.7 169.8 -72.5Q172.6 -66.8 185.9 -62.5Q185.9 -62.2 185.9 -62.1Q185.9 -44.2 175.8 -27.1Q184.5 -21.5 188.7 -21.5Q192.6 -21.5 201.3 -32Q201.6 -37.1 201.6 -44.5Q201.6 -51.8 200.6 -62.2Q200.7 -62.7 200.7 -63.1Q200.7 -65.6 198.5 -67.1Q196.3 -68.7 193.8 -70.5L206.9 -85Q211.4 -82.1 222.7 -75.4Q219.1 -70.7 218.7 -66.1Q218.3 -61.5 218.2 -56.6L217.9 -35.3Q217.9 -34.3 217.9 -33.4Q217.9 -26.7 219.4 -23Q220.9 -19.4 224.8 -17.9Q220.1 -11.5 215.1 4.9Q210 21.4 200.5 27.8Q195.9 30.9 190.8 30.9ZM255.2 -1.7 229 -12.1Q230.5 -20.3 230.5 -29.2Q230.5 -38.1 228.8 -47.8L247.6 -58.9V-59.1L247.7 -59H247.8L269.1 -43.8L246.9 -20.5Q249.2 -17.8 251.9 -17.5Q254.6 -17.2 256.4 -17.2Q258.2 -17.2 260.6 -17.4Q263 -17.6 266.6 -17.7Q263.7 -13.7 260.9 -9.7Q258 -5.7 255.2 -1.7ZM246.1 -44.3Q242.9 -44.3 242.9 -35.7Q242.9 -30.7 244.6 -25.8Q244.6 -25.3 244.7 -25L253.5 -34.3Q254.5 -35.3 254.5 -36.3Q254.5 -37.2 253.5 -38.8Q252.5 -40.3 251.6 -41.3Q248.1 -44.3 246.1 -44.3ZM272.2 -41.5 293.5 -58.8 317.7 -47.5Q313.4 -43.8 313.4 -39.2L313.1 -21.1Q313.1 -19.2 315.1 -16.8Q317 -14.5 318.8 -13.1L307.7 -1.7L299.2 -10.4Q296.2 -7.9 293.1 -5.9Q290 -3.8 287.5 -1.6Q279.3 -4.6 272.2 -11Q274.2 -13.6 274.5 -18.5L274.4 -35.1Q274.4 -35.3 274.4 -35.5Q274.4 -38.7 272.2 -41.5ZM290.9 -45.7Q287.8 -41 287.8 -37.2V-23.8Q287.8 -19.7 289.2 -18Q290.5 -16.2 291.6 -14.8Q292.6 -13.3 295 -12.7L299.5 -15.9V-41.1ZM342.2 -51.1 349.3 -58.3Q360.3 -50.7 364.2 -42.9L355.4 -31.2Q353.9 -35.5 351.4 -38.8Q348.9 -42.1 342.9 -45.5L341.1 -43L340.1 -24.4Q339.9 -21.5 343.7 -18.5Q347.5 -15.4 349.6 -14.5L340.5 -1.7L323.5 -14.9Q326.6 -18.5 326.7 -22.4L326.6 -43.4Q326.4 -46 322.5 -48.7L330.8 -59.1Z", "2": "M40.3 -41 33.6 -2.7Q15.2 -5.4 -2.4 -5.4Q-22.9 -5.4 -45.9 -2.7Q-35.1 -12.7 -24.8 -23Q-14.4 -33.4 -4.6 -46.2Q9.3 -64.4 9.3 -76.8Q9.3 -90 -10.1 -100.7Q-12.9 -102.2 -14.8 -102.2Q-16.8 -102.2 -18.3 -101.1Q-19.9 -100 -19.9 -98Q-19.9 -96 -18.9 -93.9Q-16.6 -88.3 -11.5 -84.8Q-6.4 -81.4 -1.6 -78.6Q-6 -72.3 -10.5 -66.2Q-14.9 -60.1 -19.3 -54Q-39.5 -71.6 -39.5 -82.5Q-39.5 -93.4 -24.7 -108.9Q-9.9 -124.4 -0.3 -124.4Q9.6 -124.4 23.5 -111.5Q37.4 -98.6 37.4 -86.1Q37.4 -79 32.6 -72.2Q19.4 -53.6 -1.9 -31.5L13.8 -31.4Q17.7 -31.4 21.6 -31.5Q32.5 -31.6 37 -43.5Q38.2 -42.6 40.3 -41Z", "0": "M-9.4 -126.4Q-5.7 -129.8 -1.2 -129.8Q3.3 -129.8 8.6 -125.2Q41.7 -96.1 41.7 -68.2Q41.7 -38.2 8 -7.6Q2.3 -2.6 -2.9 -2.6Q-8.1 -2.6 -12.9 -7.6Q-41.8 -37.3 -41.8 -67Q-41.8 -96.7 -9.4 -126.4ZM-20.7 -99.6Q-26.6 -95.8 -26.6 -86.4Q-26.6 -77 -16.6 -59Q-3.5 -35 7.4 -35Q10.6 -35 13.6 -37Q19.7 -40.9 19.7 -50.4Q19.7 -59.9 10.1 -77.5Q-3.2 -101.6 -14.4 -101.6Q-17.6 -101.6 -20.7 -99.6Z", "7": "M-10.6 -98.8 -20.5 -99.2Q-33.1 -99.2 -33.1 -88.4Q-33.1 -86.8 -32.8 -85.1Q-35.2 -85.4 -40 -86.4Q-40.3 -113.8 -40.3 -123.3Q-12.5 -122.4 41.9 -121.2Q24.5 -96.9 15.9 -67.9Q4.8 -30.7 4 -2.7Q-5.8 -3.5 -12.2 -4.1Q-18.6 -4.7 -28.4 -5.6Q-21.9 -29.6 -8.9 -52.8Q4.2 -76 16.6 -99.4Q16.6 -99.4 -10.6 -98.8Z"};
+/* what the 3D stage carves, taken from the same drawings */
+const kit={C,INK,P,O,E,B,G,N,rnd,star,still,pop:()=>pop(),moon,tree:()=>tree(0,0,1),lady:()=>lady(0),owl,chair,cat,wing:()=>wing(),dragon,midnight:()=>midnight(1).replace(/<text.*<\/text>/,`<text y="13" text-anchor="middle" font-size="34" fill="${C.leaf}" stroke="none" font-family="Georgia,serif">XII</text>`),
+ sunRays:()=>N(16,i=>`<g transform="rotate(${i*22.5})">${i%2?P('M-13-80Q-22-112-4-124T0-160Q14-136 8-118T13-80Z',C.verm):P('M-18-80L0-164L18-80Z',C.gold)}</g>`)+O(0,0,90,C.gold),sunFace:()=>O(0,0,96,C.leaf)+face(1.25),
+ tower:i=>tower(0,0,i>1?64:60,i>1?150:130,C.parch,C.verm,i),
+ townParts:{towers:[[tower(0,0,90,300,C.stone,C.lapis,0),330,760],[tower(0,0,100,330,C.stone,C.lapis,1),1290,760],[tower(0,0,86,330,'#cdb98f',C.lapis,2),620,760],[tower(0,0,86,330,'#cdb98f',C.lapis,0),980,760]],
+  church:[G(-800,-770,1,B(655,470,290,300,'#d8c69c')+P('M640 470L800 330L960 470Z',C.lapis)+P('M650 462L800 330L812 368Q730 400 690 470Z',C.snow,'stroke-width="3"')+O(800,545,54,C.leaf)+N(8,i=>`<g transform="translate(800 545) rotate(${i*45})">${P('M0-8Q-22-32 0-52Q22-32 0-8Z',i%2?C.verm:C.lapis,'stroke-width="3"')}</g>`)+O(800,545,11,C.leaf)+P('M752 770V690Q752 640 800 618Q848 640 848 690V770Z',C.ox)+P('M800 620V770')+win(700,730,30,70,1)+win(900,730,30,70,3))],
+  houses:[[400,770,130,120,C.parch,C.verm],[1090,770,140,130,C.parch,C.verm],[500,785,124,100,C.rose,C.ox],[980,785,124,100,C.rose,C.ox],[170,785,140,110,C.parch,C.ox],[1360,785,140,110,C.parch,C.ox]].map(([x,y,w,h,f,q],i)=>[house(-w/2,0,w,h,f,q,i),x+w/2,y])},
+ hare:()=>hare(T('M40-60Q80-96 96-150',18,C.stone)+B(82,-196,44,40,C.leaf)),hareHorn:()=>hare(`<g transform="translate(58 -112) rotate(-10)">${B(0,-5,120,11,C.gold)}${P('M116-9L176-36V38L116 11Z',C.leaf)}</g>`+T('M40-60Q80-70 92-100',16,C.stone)),
+ stocking:()=>P('M0-90V-50')+T('M-20-50V60Q-20 90 30 92',30,C.parch)+`<path d="M-20-50V60Q-20 90 30 92" fill="none" stroke="${C.verm}" stroke-width="30" stroke-dasharray="14 14"/>`,bag:()=>P('M-40-20Q0-90 40-20','none','stroke-width="11"')+P('M-60-20H60L74 70Q0 92-74 70Z',C.verm)+P('M-60-20Q0 50 60-20Z',C.ox)+O(0,16,10,C.leaf),
+ snail:()=>snail(),snailHat:()=>snail(P('M126-160L150-240L182-158Z',C.lapis)+O(150,-244,11,C.leaf)),
+ knight:()=>knight(T('M36-250Q80-280 96-330',22,C.steel)+T('M-36-250Q-80-230-104-250',22,C.steel)),
+ knightLance:()=>knight(T('M-36-250Q-70-200-20-190',22,C.steel)+`<g transform="translate(-20 -196) rotate(-6)">${B(-110,-9,380,18,C.verm)}${N(9,i=>P(`M${-90+i*40}-9l18 18`,'none',`stroke="${C.snow}" stroke-width="8"`))}${P('M270-16L324 0L270 16Z',C.steel)}</g>`+T('M36-250Q60-210 26-194',22,C.steel)),
+ whale:()=>P('M-190 60Q-200-90-20-110Q170-110 260 0Q300-60 270-130Q330-110 350-60Q390-100 440-90Q420-20 330 20Q260 110 60 120Q-150 130-190 60Z','#2f57a0')+P('M-186 40Q-60 60 60 20Q20 118-120 108Q-170 90-186 40Z',C.snow)+P('M-160 48L-140 100M-120 52L-104 104M-80 50L-66 104M-40 42L-30 104','none','stroke-width="3"')+P('M-130-22Q-112-38-94-22Q-112-10-130-22Z','#fff')+O(-110,-22,6,INK)+P('M-136-40Q-112-56-88-40'),
+ letter:()=>B(-62,-42,124,84,C.snow)+P('M-62-42L0 12L62-42')+O(0,10,15,C.verm),
+ clockFace:()=>O(0,0,325,C.lapis)+N(60,i=>`<path d="M0-306V${i%5?-296:-284}" stroke="${C.leaf}" stroke-width="${i%5?3:7}" transform="rotate(${i*6})"/>`)+['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].map((n,i)=>`<text transform="rotate(${i*30}) translate(0 -234)" text-anchor="middle" font-size="54" fill="${C.leaf}" stroke="${C.leaf}" stroke-width="1" font-family="Georgia,'Times New Roman',serif">${n}</text>`).join('')+O(0,0,206,'url(#sky)')+N(14,i=>P(star(6+i%3*3,4),C.leaf,`stroke-width="1.5" transform="rotate(${i*26}) translate(0 -180)"`)),
+ hny:()=>P(glyph.hny,C.leaf,'stroke-width="3"'),digits:[...'2027'].map((n,i)=>B(-76,-100,152,196,C.gold)+B(-64,-88,128,172,i%2?'url(#dBlue)':'url(#dRed)')+`<path transform="translate(0 62)" d="${glyph[n]}" fill="${C.leaf}" stroke-width="7" paint-order="stroke"/>`)};
+let V=null;
+const boot3=async()=>{const libs=['build/three.min.js','examples/js/shaders/CopyShader.js','examples/js/shaders/LuminosityHighPassShader.js','examples/js/postprocessing/Pass.js','examples/js/postprocessing/ShaderPass.js','examples/js/postprocessing/MaskPass.js','examples/js/postprocessing/RenderPass.js','examples/js/postprocessing/EffectComposer.js','examples/js/postprocessing/UnrealBloomPass.js'].map(x=>'https://cdn.jsdelivr.net/npm/three@0.147.0/'+x);
+ const add=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.async=false;e.onload=ok;e.onerror=no;document.head.append(e)});
+ await Promise.all([...libs,'stage3d.js'].map(add));const v=makeStage3D($('stage'),kit);await v.ready;return v};
+// the flat drawings stay as the fallback where 3D is not available
+kit.giveUp=()=>{const v=V;V=null;v?.stop();document.body.classList.remove('real');if(scenes[at])$('scene').innerHTML=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">${scenes[at].draw()}</g>`};
+const stage3=boot3().then(v=>{V=v;document.body.classList.add('real');v.place();v.prep(0)}).catch(e=>{console.warn('3D stage unavailable, using the drawn one:',e?.message||e);document.getElementById('gl')?.remove()});
+$('sun').innerHTML=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">${sun()}</g>`;
+
+/* ---------- worn-pigment grain, painted once per size ---------- */
+const grain=()=>{const c=$('grain'),w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d');for(let i=0;i<w*h/260;i++){x.fillStyle=i%3?'rgba(255,240,205,.17)':'rgba(32,18,26,.2)';x.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2.4,1+Math.random()*1.6)}};
+const sizeWatch=new ResizeObserver(grain);sizeWatch.observe($('grain'));
+
+/* ---------- sound: a small plucked tune in the Dorian mode, bells, fireworks ---------- */
+let ac,out,on=true,step=0,tickT,timers=[];
+const hz=n=>440*2**((n-69)/12);
+const tone=(f,t,d,v,type='triangle')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)};
+const tune=[62,0,65,67,69,0,67,65,64,0,60,64,62,0,0,57,62,0,65,67,69,72,71,69,67,64,65,64,62,0,0,0],bass=[50,45,48,45,50,53,48,50];
+const bell=()=>{if(ac&&on){const t=ac.currentTime;[[146,3,.22],[293,2.4,.14],[352,1.8,.1],[588,1.2,.07],[790,.7,.04]].forEach(([f,d,v])=>tone(f,t,d,v,'sine'))}};
+const pop=()=>{if(!ac||!on)return;const t=ac.currentTime,b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**4;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=900;g.gain.value=.35;s.buffer=b;s.connect(f).connect(g).connect(out);s.start(t)};
+let tick=0;
+const beat=()=>{const m=scenes[at]?.m;if(!on||document.hidden||at<0||m==='none'||m==='stop')return;tick++;if(m==='dark'&&tick%2)return;
+ const t=ac.currentTime+.03,i=step++%32,k=m==='dark'?-5:m==='fly'?5:0,full=m==='dance'||m==='fly',n=tune[i];
+ if(n&&!(m==='dark'&&i%4===3)){tone(hz(n+k),t,m==='dark'?1.8:.9,.13);if(full)tone(hz(n+k+12),t,.5,.05)}
+ if(i%4===0){tone(hz(bass[i/4]+k),t,1.4,.13);tone(hz(bass[i/4]+7+k),t,1.4,.06)}
+ if(full&&i%4===2)tone(90,t,.12,.25,'sine');if(m==='fly')tone(i%2?70:95,t,.08,.16,'sine')};
+const music=()=>{try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.7;out.connect(ac.destination);tickT=setInterval(beat,235)}ac.resume()}catch(e){}};
+
+/* ---------- moving between scenes ---------- */
+let at=-1,busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const firework=e=>{if(V){V.firework(e?.clientX,e?.clientY);pop();return}const s=$('scene'),q=new DOMPoint(e?.clientX,e?.clientY).matrixTransform(s.getScreenCTM().inverse()),x=e?.clientX?q.x:500+Math.random()*600,y=e?.clientX?q.y:120+Math.random()*350,g=document.createElementNS('http://www.w3.org/2000/svg','g');const c=[C.verm,C.leaf,'#fff6df',C.rose].sort(()=>Math.random()-.5);g.innerHTML=G(x,y,1,A('',burst(90+Math.random()*80,c[0],c[1]),'animation:boom 1.9s steps(16) both'));s.querySelector('#sparks')?.after(g);s.firstElementChild.append(g);setTimeout(()=>g.remove(),1900);pop()};
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const words=['Twelve','Eleven','Ten','Nine','Eight','Seven','Six','Five','Four','Three','Two','One'];
+let rung=0;
+const ring=()=>{if(busy||rung>11)return;rung++;bell();
+ if(V)V.ring(rung);else{$('bell').animate([{transform:'rotate(0)'},{transform:'rotate(-24deg)'},{transform:'rotate(20deg)'},{transform:'rotate(-10deg)'},{transform:'rotate(0)'}],{duration:still?0:900});
+ $('st'+rung).style.opacity=1;$('minute').style.transform=`rotate(${-6+rung*.5}deg)`}
+ $('cap').innerHTML=`<b aria-hidden="true">${13-rung}</b><span>${words[rung-1]}!</span>`;
+ $('next').textContent=rung<12?`Ring (${rung}/12)`:'Midnight!';
+ if(rung===12){for(let i=0;i<4;i++)later(()=>{firework()},200+i*300);later(()=>go(at+1),2300)}};
+const go=async n=>{
+ if(busy||n<-1||n>=scenes.length)return;busy=true;music();
+ const slowT=setTimeout(()=>{$('wait').textContent='Setting the stage…';$('wait').hidden=false},1500);await stage3;V?.open(0);const ready=V&&n>=0?V.prep(n,1):0;
+ const s=scenes[n],ahead=n>at;
+ $('stage').classList.remove('open');$('cover').classList.add('away');timers.forEach(clearTimeout);timers=[];
+ await wait(at<0?150:V?1150:820);await ready;
+ at=n;rung=0;$('house').classList.toggle('lamp',!!s?.lamp);
+ $('dark').style.cssText='';
+ $('back').disabled=n<0;$('alt').hidden=!s?.choice;$('alt').textContent='Put up her fists';
+ $('next').textContent=n<0?'Begin':s.last?'Play again':s.choice?'Ask him why':s.ring?'Ring the bell':'Next scene';
+ $('num').textContent=n<0?'':`${numOf(n)} of ${total}`;
+ const calm=()=>{clearTimeout(slowT);$('wait').hidden=true};
+ if(!s){calm();V?.clear();$('scene').innerHTML='';$('cover').classList.remove('away');$('cap').textContent='Click the stage, or use the arrow keys, to move from scene to scene.';busy=false;return}
+ if(s.act&&ahead){$('act').children[0].textContent=s.act[0];$('act').children[1].textContent=s.act[1];$('act').classList.remove('away');await pause(1900);$('act').classList.add('away');await wait(250)}
+ if(V)await V.show(n);else $('scene').innerHTML=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">${s.draw()}</g>`;calm();$('scene').setAttribute('aria-label',s.a);
+ const first=s.t.replace(/^[^A-Za-z]*/,'')[0];$('cap').innerHTML=`<b aria-hidden="true">${first}</b><span></span>`;$('cap').lastChild.textContent=s.t;
+ $('stage').classList.add('open');V?.open(1);if(V)setTimeout(()=>{if(at===n)V.prep(n+1).then(()=>s.choice&&V.prep(n+2))},still?0:1600);
+ if(s.m==='stop'){for(let i=0;i<8;i++)later(()=>ac&&on&&tone(i%2?620:820,ac.currentTime,.07,.2,'square'),i*500);later(()=>ac&&on&&tone(58,ac.currentTime,1.6,.5,'sine'),4100)}
+ if(s.last&&!V)for(let i=0;i<5;i++)later(pop,900+i*700);
+ await wait(500);busy=false};
+const fwd=()=>{const s=scenes[at];if(s?.ring&&rung<12)return ring();if(s?.ring)return;go(s?.last?-1:s?.choice?at+2:at+1)};
+const rev=()=>go(scenes[at-1]?.side&&!scenes[at]?.side?at-2:at-1);
+$('stage').onclick=e=>{scenes[at]?.last&&!busy?firework(e):scenes[at]?.choice?0:fwd()};
+$('stage').onpointermove=e=>{if(scenes[at]?.lamp){const b=$('dark').getBoundingClientRect();$('dark').style.setProperty('--x',e.clientX-b.left+'px');$('dark').style.setProperty('--y',e.clientY-b.top+'px')}};
+$('next').onclick=fwd;$('alt').onclick=()=>go(at+1);$('back').onclick=rev;
+$('snd').onclick=()=>{on=!on;$('snd').textContent=on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',on);if(out)out.gain.value=on?.7:0};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '&&e.target===document.body){e.preventDefault();scenes[at]?.last?firework():fwd()}else if(e.key==='ArrowLeft'&&at>=0)rev()});
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+}
+</script>
+</body>
+</html>
